@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprende Brincando! - Portal Educativo Interativo</title>
+  <meta name="description" content="Portal educativo interativo em Português Europeu para crianças aprenderem as Horas, Dias da Semana, Meses e Estações do Ano!">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=25.0">
+</head>
+<body class="theme-am">
+
+  <!-- Ambient Glowing Background Mesh -->
+  <div class="ambient-bg">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+  </div>
+
+  <div class="app-container portal-container">
+    
+    <!-- Top Navigation Bar Glass Card -->
+    <header class="portal-top-bar glass-card">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-icon">🎨</span>
+        <span class="nav-title">Aprende Brincando!</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">
+          <span class="link-icon">🏠</span>
+          <span class="link-text">Início</span>
+        </a>
+        <a href="horas.html" class="nav-link">
+          <span class="link-icon">⏰</span>
+          <span class="link-text">Aprende as Horas</span>
+        </a>
+        <a href="dias.html" class="nav-link">
+          <span class="link-icon">📅</span>
+          <span class="link-text">Dias da Semana</span>
+        </a>
+        <a href="meses.html" class="nav-link">
+          <span class="link-icon">🗓️</span>
+          <span class="link-text">Os Meses</span>
+        </a>
+        <a href="estacoes.html" class="nav-link">
+          <span class="link-icon">🍂</span>
+          <span class="link-text">Estações do Ano</span>
+        </a>
+        <a href="exame.html" class="nav-link">
+          <span class="link-icon">📝</span>
+          <span class="link-text">Modo Exame</span>
+        </a>
+        <a href="#" id="openLeaderboardBtn" class="nav-link">
+          <span class="link-icon">🥇</span>
+          <span class="link-text">Quadro de Honra</span>
+        </a>
+      </nav>
+
+      <!-- Top-Right User Profile Box -->
+      <div id="topbarUserWrapper" class="topbar-user-wrapper">
+        <button id="topbarUserBtn" class="topbar-user-btn" title="Perfil Atual - Clique para Mudar ou Adicionar Criança">
+          <span class="user-av">🦁</span>
+          <span class="user-name">Aprendiz</span>
+          <span class="dropdown-arrow">⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Banner Box -->
+    <section class="portal-hero glass-card">
+      <div class="hero-content">
+        <h1>🚀 Bem-vindo ao Aprende Brincando!</h1>
+        <p>Escolhe um módulo educativo abaixo e diverte-te a aprender as Horas, os Dias da Semana, os Meses e as Estações do Ano!</p>
+      </div>
+    </section>
+
+    <!-- Main Module Cards Grid -->
+    <main class="portal-grid">
+      
+      <!-- Module 1: Aprende as Horas -->
+      <article class="module-card glass-card" data-module="horas">
+        <div class="module-header">
+          <span class="module-icon">⏰</span>
+          <span id="statusHoras" class="status-badge status-completa">🟢 Completa</span>
+        </div>
+        <div class="module-body">
+          <h2 class="module-title">Aprende as Horas!</h2>
+          <p class="module-desc">
+            Aprende a ler relógios analógicos e digitais. Arrasta os ponteiros das Horas e dos Minutos, ouve a voz em Português Europeu e ganha medalhas!
+          </p>
+        </div>
+        <div class="module-footer">
+          <a href="horas.html" class="btn-module-play">
+            🎮 Jogar Agora ➔
+          </a>
+        </div>
+      </article>
+
+      <!-- Module 2: Aprende os Dias da Semana -->
+      <article class="module-card glass-card" data-module="dias">
+        <div class="module-header">
+          <span class="module-icon">📅</span>
+          <span id="statusDias" class="status-badge status-em-curso">🟡 Em Curso</span>
+        </div>
+        <div class="module-body">
+          <h2 class="module-title">Aprende os Dias da Semana</h2>
+          <p class="module-desc">
+            Descobre os 7 dias da semana (de Segunda-feira a Domingo), ordena os dias, distingue dias úteis de fim de semana e treina a pronúncia!
+          </p>
+        </div>
+        <div class="module-footer">
+          <a href="dias.html" class="btn-module-play">
+            🎮 Jogar Agora ➔
+          </a>
+        </div>
+      </article>
+
+      <!-- Module 3: Aprende os Meses do Ano -->
+      <article class="module-card glass-card" data-module="meses">
+        <div class="module-header">
+          <span class="module-icon">🗓️</span>
+          <span id="statusMeses" class="status-badge status-por-iniciar">🔴 Por Iniciar</span>
+        </div>
+        <div class="module-body">
+          <h2 class="module-title">Aprende os Meses do Ano</h2>
+          <p class="module-desc">
+            Conhece os 12 meses do ano (Janeiro a Dezembro), aprende quais têm 30 ou 31 dias e descobre em que mês se celebra cada época festiva!
+          </p>
+        </div>
+        <div class="module-footer">
+          <a href="meses.html" class="btn-module-play">
+            🎮 Jogar Agora ➔
+          </a>
+        </div>
+      </article>
+
+      <!-- Module 4: Aprende as Estações do Ano -->
+      <article class="module-card glass-card" data-module="estacoes">
+        <div class="module-header">
+          <span class="module-icon">🍂</span>
+          <span id="statusEstacoes" class="status-badge status-por-iniciar">🔴 Por Iniciar</span>
+        </div>
+        <div class="module-body">
+          <h2 class="module-title">Aprende as Estações do Ano</h2>
+          <p class="module-desc">
+            Explora as 4 estações: Primavera 🌸, Verão ☀️, Outono 🍁 e Inverno ❄️. Aprende os seus meses, clima e características únicas com jogos interativos!
+          </p>
+        </div>
+        <div class="module-footer">
+          <a href="estacoes.html" class="btn-module-play">
+            🎮 Jogar Agora ➔
+          </a>
+        </div>
+      </article>
+
+      <!-- Module 5: Modo Exame Geral Sequencial -->
+      <article class="module-card glass-card" data-module="exame">
+        <div class="module-header">
+          <span class="module-icon">📝</span>
+          <span id="statusExame" class="status-badge status-em-curso">🏆 Desafio Final</span>
+        </div>
+        <div class="module-body">
+          <h2 class="module-title">Modo Exame Geral</h2>
+          <p class="module-desc">
+            Completa o grande teste sequencial de 40 perguntas (10 de cada página: Horas, Dias, Meses e Estações) e obtém um relatório final pedagógico e interativo!
+          </p>
+        </div>
+        <div class="module-footer">
+          <a href="exame.html" class="btn-module-play btn-exame-play">
+            📝 Iniciar Exame ➔
+          </a>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Aprende Brincando! • Jogos Educativos para Crianças 🎓🎨</p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/fireworks.js?v=25.0"></script>
+  <script src="js/audio.js?v=25.0"></script>
+  <script src="js/profiles.js?v=25.0"></script>
+  <script src="js/achievements.js?v=25.0"></script>
+  <script src="js/portal.js?v=25.0"></script>
+</body>
+</html>
