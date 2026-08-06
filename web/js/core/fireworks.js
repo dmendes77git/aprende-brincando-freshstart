@@ -1,9 +1,12 @@
 /**
  * Fireworks & Particle Animation System for Celebration Victories
+ * Performance & Memory Optimized: Crashes-proof canvas detection & auto-stop rendering loop when idle.
  */
 class FireworksEngine {
-  constructor(canvasId) {
+  constructor(canvasId = 'fireworksCanvas') {
     this.canvas = document.getElementById(canvasId);
+    if (!this.canvas) return;
+
     this.ctx = this.canvas.getContext('2d');
     this.particles = [];
     this.animId = null;
@@ -13,11 +16,19 @@ class FireworksEngine {
   }
 
   resizeCanvas() {
+    if (!this.canvas) return;
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
   }
 
   triggerFireworks() {
+    if (!this.canvas) {
+      this.canvas = document.getElementById('fireworksCanvas');
+      if (!this.canvas) return;
+      this.ctx = this.canvas.getContext('2d');
+      this.resizeCanvas();
+    }
+
     this.particles = [];
 
     // Create 3 burst centers across the screen
@@ -60,6 +71,7 @@ class FireworksEngine {
   }
 
   animate() {
+    if (!this.ctx || !this.canvas) return;
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     let activeParticles = 0;
 
@@ -89,3 +101,8 @@ class FireworksEngine {
     }
   }
 }
+
+// Global Singleton
+document.addEventListener('DOMContentLoaded', () => {
+  window.fireworks = new FireworksEngine('fireworksCanvas');
+});

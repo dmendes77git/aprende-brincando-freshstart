@@ -1,9 +1,10 @@
 /**
  * Days of the Week Module Controller
+ * Performance & Accessibility Optimized: Event delegation, DocumentFragment, and ARIA live feedback.
  */
 document.addEventListener('DOMContentLoaded', () => {
-  const fireworks = new FireworksEngine('fireworksCanvas');
-  const audio = new AudioEngine();
+  const fireworks = window.fireworks || new FireworksEngine('fireworksCanvas');
+  const audio = window.audio || new AudioEngine();
 
   const DAYS = [
     { name: 'Segunda-feira', type: 'Útil', icon: '💼' },
@@ -27,20 +28,50 @@ document.addEventListener('DOMContentLoaded', () => {
   const scoreValue = document.getElementById('scoreValue');
   const streakValue = document.getElementById('streakValue');
 
-  // Render Days List
-  DAYS.forEach(day => {
-    const item = document.createElement('div');
-    item.className = 'day-card';
-    item.innerHTML = `
-      <span class="day-icon">${day.icon}</span>
-      <span class="day-name">${day.name}</span>
-      <span class="day-type">${day.type}</span>
-    `;
-    item.addEventListener('click', () => {
-      audio.speakText(day.name);
+  // Accessibility: Setup ARIA live region for feedback banner
+  if (diasFeedback) {
+    diasFeedback.setAttribute('role', 'status');
+    diasFeedback.setAttribute('aria-live', 'polite');
+  }
+
+  // Performance Optimization: DocumentFragment for rendering Days List
+  if (daysList) {
+    const fragment = document.createDocumentFragment();
+    DAYS.forEach(day => {
+      const item = document.createElement('div');
+      item.className = 'day-card';
+      item.setAttribute('role', 'button');
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('aria-label', `${day.name}, dia ${day.type}`);
+      item.innerHTML = `
+        <span class="day-icon" aria-hidden="true">${day.icon}</span>
+        <span class="day-name">${day.name}</span>
+        <span class="day-type">${day.type}</span>
+      `;
+      fragment.appendChild(item);
     });
-    daysList.appendChild(item);
-  });
+    daysList.appendChild(fragment);
+
+    // Event Delegation for Days list audio
+    daysList.addEventListener('click', (e) => {
+      const card = e.target.closest('.day-card');
+      if (card) {
+        const dayName = card.querySelector('.day-name')?.textContent;
+        if (dayName && audio) audio.speakText(dayName);
+      }
+    });
+
+    daysList.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('.day-card');
+        if (card) {
+          e.preventDefault();
+          const dayName = card.querySelector('.day-name')?.textContent;
+          if (dayName && audio) audio.speakText(dayName);
+        }
+      }
+    });
+  }
 
   const QUESTIONS = [
     { 
@@ -81,41 +112,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const checkDiasBtn = document.getElementById('checkDiasBtn');
 
+  // Performance Optimization: Event Delegation on Quiz Options
+  if (diasOptions) {
+    diasOptions.addEventListener('click', (e) => {
+      const btn = e.target.closest('.quiz-option-btn');
+      if (!btn || btn.disabled) return;
+
+      diasOptions.querySelectorAll('.quiz-option-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedChoice = btn.textContent.trim();
+      selectedBtn = btn;
+    });
+  }
+
   const generateQuestion = () => {
     selectedChoice = null;
     selectedBtn = null;
     diasFeedback.className = 'feedback-banner';
     diasFeedback.innerHTML = '';
-    checkDiasBtn.classList.remove('hidden');
-    nextDiasBtn.classList.add('hidden');
+    if (checkDiasBtn) checkDiasBtn.classList.remove('hidden');
+    if (nextDiasBtn) nextDiasBtn.classList.add('hidden');
 
     currentQuestion = QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)];
-    diasPrompt.innerHTML = currentQuestion.prompt;
+    if (diasPrompt) diasPrompt.innerHTML = currentQuestion.prompt;
 
     const shuffled = [...currentQuestion.choices].sort(() => Math.random() - 0.5);
-    diasOptions.innerHTML = '';
-
-    shuffled.forEach(choice => {
-      const btn = document.createElement('button');
-      btn.className = 'quiz-option-btn';
-      btn.textContent = choice;
-      btn.addEventListener('click', () => {
-        diasOptions.querySelectorAll('.quiz-option-btn').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        selectedChoice = choice;
-        selectedBtn = btn;
-      });
-      diasOptions.appendChild(btn);
-    });
+    if (diasOptions) {
+      diasOptions.innerHTML = shuffled.map(choice => 
+        `<button class="quiz-option-btn" type="button">${choice}</button>`
+      ).join('');
+    }
   };
 
-  checkDiasBtn.addEventListener('click', () => {
-    if (!selectedChoice) {
-      showFeedback('💡 Escolhe uma resposta primeiro!', 'error');
-      return;
-    }
-    handleAnswer(selectedChoice, selectedBtn);
-  });
+  if (checkDiasBtn) {
+    checkDiasBtn.addEventListener('click', () => {
+      if (!selectedChoice) {
+        showFeedback('💡 Escolhe uma resposta primeiro!', 'error');
+        return;
+      }
+      handleAnswer(selectedChoice, selectedBtn);
+    });
+  }
 
   const handleAnswer = (choice, btn) => {
     const buttons = diasOptions.querySelectorAll('.quiz-option-btn');
@@ -124,10 +161,10 @@ document.addEventListener('DOMContentLoaded', () => {
       b.classList.remove('selected');
     });
 
-    checkDiasBtn.classList.add('hidden');
+    if (checkDiasBtn) checkDiasBtn.classList.add('hidden');
 
     if (choice === currentQuestion.correct) {
-      btn.classList.add('correct');
+      if (btn) btn.classList.add('correct');
       score += 10;
       streak += 1;
       localStorage.setItem(getKey('dias_score'), score);
@@ -137,42 +174,44 @@ document.addEventListener('DOMContentLoaded', () => {
         window.profiles.recordQuestionAttempt('dias', true);
       }
       if (window.achievements) window.achievements.checkCategoryProgress('Dias', score, streak);
-      audio.playSuccessSound();
-      fireworks.triggerFireworks();
+      if (audio) audio.playSuccessSound();
+      if (fireworks) fireworks.triggerFireworks();
       showFeedback('✨ Muito bem! Acertaste!', 'success');
-      nextDiasBtn.classList.add('hidden');
+      if (nextDiasBtn) nextDiasBtn.classList.add('hidden');
 
       setTimeout(() => {
         generateQuestion();
       }, 1000);
     } else {
-      btn.classList.add('wrong');
+      if (btn) btn.classList.add('wrong');
       buttons.forEach(b => {
-        if (b.textContent === currentQuestion.correct) b.classList.add('correct');
+        if (b.textContent.trim() === currentQuestion.correct) b.classList.add('correct');
       });
       streak = 0;
       updateScore();
       if (window.profiles) {
         window.profiles.recordQuestionAttempt('dias', false);
       }
-      audio.playErrorSound();
+      if (audio) audio.playErrorSound();
       const expHtml = `❌ <strong>Não foi desta vez! A resposta correta é ${currentQuestion.correct}.</strong><br><br><strong>💡 Passo a passo para aprender:</strong><br>${currentQuestion.explanation}`;
       showFeedback(expHtml, 'error');
-      nextDiasBtn.classList.remove('hidden');
+      if (nextDiasBtn) nextDiasBtn.classList.remove('hidden');
     }
   };
 
   const updateScore = () => {
-    scoreValue.textContent = score;
-    streakValue.textContent = `🔥 ${streak}`;
+    if (scoreValue) scoreValue.textContent = score;
+    if (streakValue) streakValue.textContent = `🔥 ${streak}`;
   };
 
   const showFeedback = (htmlMsg, type) => {
-    diasFeedback.innerHTML = htmlMsg;
-    diasFeedback.className = `feedback-banner show ${type}`;
+    if (diasFeedback) {
+      diasFeedback.innerHTML = htmlMsg;
+      diasFeedback.className = `feedback-banner show ${type}`;
+    }
   };
 
-  nextDiasBtn.addEventListener('click', generateQuestion);
+  if (nextDiasBtn) nextDiasBtn.addEventListener('click', generateQuestion);
 
   updateScore();
   generateQuestion();

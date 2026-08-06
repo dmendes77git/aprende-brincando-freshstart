@@ -1,6 +1,6 @@
 /**
  * notifications.js - Achievement Toast & Unlock Notification Manager
- * Displays celebration toasts and achievement unlock popup windows.
+ * Accessibility & Performance Optimized: ARIA live regions for screen readers.
  */
 class NotificationManager {
   constructor() {
@@ -15,8 +15,11 @@ class NotificationManager {
       toast = document.createElement('div');
       toast.id = 'achievementToast';
       toast.className = 'achievement-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      toast.setAttribute('aria-atomic', 'true');
       toast.innerHTML = `
-        <div class="toast-icon">🏆</div>
+        <div class="toast-icon" aria-hidden="true">🏆</div>
         <div class="toast-content">
           <span class="toast-title">Medalha Desbloqueada!</span>
           <span class="toast-name"></span>

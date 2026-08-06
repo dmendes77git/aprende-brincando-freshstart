@@ -703,6 +703,9 @@ class ProfilesEngine {
       modal = document.createElement('div');
       modal.id = 'leaderboardModal';
       modal.className = 'modal-overlay hidden';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'leadModalTitle');
       document.body.appendChild(modal);
     }
 
