@@ -3,11 +3,13 @@
    ========================================================================== */
 
 @import 'css/variables.css';
+@import 'css/base.css';
 @import 'css/layout.css';
 @import 'css/navigation.css';
-@import 'css/buttons.css';
 @import 'css/cards.css';
+@import 'css/buttons.css';
 @import 'css/modals.css';
+@import 'css/utilities.css';
 @import 'css/portal.css';
 @import 'css/horas.css';
 @import 'css/dias.css';

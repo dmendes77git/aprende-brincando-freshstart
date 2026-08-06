@@ -1,7 +1,6 @@
 /**
- * navbar.js - UI Navigation Bar Component & Layout Loader
- * Performance Optimized: Uses sessionStorage caching for instant 0ms component loads.
- * Accessibility Optimized: ARIA landmarks, aria-current="page", and keyboard navigation.
+ * layout.js - Core Component Layout Engine
+ * Fetches and injects modular HTML components from /components directory.
  */
 (function() {
   const DEFAULT_HEADER = `<header class="portal-top-bar glass-card" role="banner">
@@ -56,9 +55,9 @@
   <p>Aprende Brincando! • Jogos Educativos para Crianças 🎓🎨</p>
 </footer>`;
 
-  // Performance Optimization: Cache HTML partials in sessionStorage for instant 0ms transition
-  async function fetchPartial(url, fallback) {
-    const cacheKey = `app_component_${url}`;
+  async function fetchPartial(componentName, fallback) {
+    const url = `components/${componentName}`;
+    const cacheKey = `app_component_${componentName}`;
     const cached = sessionStorage.getItem(cacheKey);
     if (cached) return cached;
 
@@ -70,50 +69,15 @@
         return text;
       }
     } catch (e) {
-      console.warn(`[Navbar] Could not fetch ${url}, using fallback.`);
+      console.warn(`[LayoutEngine] Could not fetch ${url}, using fallback.`);
     }
     return fallback;
   }
 
-  function setActiveNavLink() {
-    let currentPath = window.location.pathname.split('/').pop() || 'index.html';
-    if (!currentPath || currentPath === '') currentPath = 'index.html';
-
-    const navLinks = document.querySelectorAll('.nav-links .nav-link');
-    navLinks.forEach(link => {
-      const href = link.getAttribute('href');
-      if (href === currentPath) {
-        link.classList.add('active');
-        link.setAttribute('aria-current', 'page');
-      } else {
-        link.classList.remove('active');
-        link.removeAttribute('aria-current');
-      }
-    });
-  }
-
-  // Performance Optimization: Event Delegation on navigation links container
-  function setupNavEventDelegation(headerContainer) {
-    if (!headerContainer) return;
-
-    headerContainer.addEventListener('click', (e) => {
-      const leadBtn = e.target.closest('#openLeaderboardBtn');
-      if (leadBtn) {
-        e.preventDefault();
-        if (window.modal && typeof window.modal.openLeaderboard === 'function') {
-          window.modal.openLeaderboard();
-        } else if (window.profiles && typeof window.profiles.renderLeaderboardModal === 'function') {
-          window.profiles.renderLeaderboardModal();
-        }
-      }
-    });
-  }
-
-  async function initNavbarLayout() {
+  async function initLayout() {
     const headerContainer = document.getElementById('site-header');
     const footerContainer = document.getElementById('site-footer');
 
-    // Load partials in parallel (cached from sessionStorage if available)
     const [headerHTML, navHTML, profileHTML, footerHTML] = await Promise.all([
       fetchPartial('header.html', DEFAULT_HEADER),
       fetchPartial('navigation.html', DEFAULT_NAV),
@@ -121,7 +85,6 @@
       fetchPartial('footer.html', DEFAULT_FOOTER)
     ]);
 
-    // Batch DOM insertion
     if (headerContainer) {
       headerContainer.innerHTML = headerHTML;
       const navSlot = headerContainer.querySelector('#site-nav-slot');
@@ -129,26 +92,18 @@
       
       if (navSlot) navSlot.innerHTML = navHTML;
       if (profileSlot) profileSlot.innerHTML = profileHTML;
-
-      setupNavEventDelegation(headerContainer);
     }
 
     if (footerContainer) {
       footerContainer.innerHTML = footerHTML;
     }
 
-    setActiveNavLink();
-
-    if (window.profiles && typeof window.profiles.updateTopbarUI === 'function') {
-      window.profiles.updateTopbarUI();
-    }
-
     document.dispatchEvent(new CustomEvent('layoutLoaded'));
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initNavbarLayout);
+    document.addEventListener('DOMContentLoaded', initLayout);
   } else {
-    initNavbarLayout();
+    initLayout();
   }
 })();

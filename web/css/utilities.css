@@ -1,0 +1,37 @@
+/* utilities.css - Helper Utility Classes */
+
+.hidden {
+  display: none !important;
+}
+
+.invisible {
+  visibility: hidden !important;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.width-full {
+  width: 100% !important;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.user-select-none {
+  user-select: none;
+  -webkit-user-select: none;
+}
