@@ -1,25 +1,7 @@
 /* estacoes.css - Four Seasons Module Styles */
-
-/* Four Seasons Specific Layout & Quiz Styles */
-.estacoes-container {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  width: 100%;
-}
-.seasons-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-.season-card {
-  padding: 24px;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid #e2e8f0;
-  text-align: center;
-  transition: all 0.3s ease;
-}
+.estacoes-container { display: flex; flex-direction: column; gap: 20px; width: 100%; }
+.seasons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.season-card { padding: 24px; border-radius: 24px; background: rgba(255, 255, 255, 0.95); border: 2px solid #e2e8f0; text-align: center; transition: all 0.3s ease; }
 .season-card.primavera { border-color: #ec4899; }
 .season-card.verao { border-color: #f59e0b; }
 .season-card.outono { border-color: #d97706; }

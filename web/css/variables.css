@@ -1,4 +1,4 @@
-/* variables.css - Design System Variables & Base Resets */
+/* variables.css - Design System Variables & Palette */
 
   /* Surfaces & Glassmorphism Cards */
   --glass-bg: #ffffff;
@@ -16,7 +16,7 @@
 
   /* Typography */
   --font-heading: 'Fredoka', cursive, sans-serif;
-  --font-body: 'Fredoka', cursive, sans-serif;
+  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Layout Radius */
   --radius-lg: 24px;
@@ -24,68 +24,3 @@
   --radius-sm: 10px;
 }
 
-/* Reset & Base Setup */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-:focus-visible {
-  outline: 3px solid #2563eb !important;
-  outline-offset: 3px !important;
-}
-
-body {
-  font-family: var(--font-body);
-  background-color: #ffffff;
-  background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
-  background-size: 24px 24px;
-  color: var(--text-primary);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  transition: background 0.5s ease;
-  overflow-x: hidden;
-  position: relative;
-}
-
-body.theme-pm {
-  background-color: #f8fafc;
-}
-
-/* Fullscreen Celebration Canvas */
-#fireworksCanvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 999;
-}
-
-/* Main Container Structure */
-.app-container {
-  width: 100%;
-  max-width: 1100px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  z-index: 1;
-}
-
-/* Header Bar */
-.app-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  padding: 16px 24px;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--glass-shadow);

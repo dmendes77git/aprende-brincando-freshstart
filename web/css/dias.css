@@ -1,35 +1,7 @@
 /* dias.css - Days of the Week Module Styles */
-
-/* Days of the Week Specific Layout & Quiz Styles */
-.dias-container {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  width: 100%;
-}
-.days-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 12px;
-}
-.day-card {
-  padding: 16px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 2px solid #e2e8f0;
-  text-align: center;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-.day-card:hover {
-  transform: translateY(-2px);
-  border-color: #3b82f6;
-}
-.day-card.weekday {
-  border-color: #60a5fa;
-}
-.day-card.weekend {
-  border-color: #f59e0b;
-}
+.dias-container { display: flex; flex-direction: column; gap: 20px; width: 100%; }
+.days-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.day-card { padding: 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.9); border: 2px solid #e2e8f0; text-align: center; font-family: var(--font-heading); font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+.day-card:hover { transform: translateY(-2px); border-color: #3b82f6; }
+.day-card.weekday { border-color: #60a5fa; }
+.day-card.weekend { border-color: #f59e0b; }
