@@ -25,53 +25,8 @@
 
   <div class="app-container portal-container">
     
-    <!-- Top Navigation Bar Glass Card -->
-    <header class="portal-top-bar glass-card">
-      <a href="index.html" class="nav-brand">
-        <span class="nav-icon">🎨</span>
-        <span class="nav-title">Aprende Brincando!</span>
-      </a>
-
-      <nav class="nav-links">
-        <a href="index.html" class="nav-link active">
-          <span class="link-icon">🏠</span>
-          <span class="link-text">Início</span>
-        </a>
-        <a href="horas.html" class="nav-link">
-          <span class="link-icon">⏰</span>
-          <span class="link-text">Aprende as Horas</span>
-        </a>
-        <a href="dias.html" class="nav-link">
-          <span class="link-icon">📅</span>
-          <span class="link-text">Dias da Semana</span>
-        </a>
-        <a href="meses.html" class="nav-link">
-          <span class="link-icon">🗓️</span>
-          <span class="link-text">Os Meses</span>
-        </a>
-        <a href="estacoes.html" class="nav-link">
-          <span class="link-icon">🍂</span>
-          <span class="link-text">Estações do Ano</span>
-        </a>
-        <a href="exame.html" class="nav-link">
-          <span class="link-icon">📝</span>
-          <span class="link-text">Modo Exame</span>
-        </a>
-        <a href="#" id="openLeaderboardBtn" class="nav-link">
-          <span class="link-icon">🥇</span>
-          <span class="link-text">Quadro de Honra</span>
-        </a>
-      </nav>
-
-      <!-- Top-Right User Profile Box -->
-      <div id="topbarUserWrapper" class="topbar-user-wrapper">
-        <button id="topbarUserBtn" class="topbar-user-btn" title="Perfil Atual - Clique para Mudar ou Adicionar Criança">
-          <span class="user-av">🦁</span>
-          <span class="user-name">Aprendiz</span>
-          <span class="dropdown-arrow">⚙️</span>
-        </button>
-      </div>
-    </header>
+    <!-- Top Navigation Bar (Injected dynamically via layout.js) -->
+    <div id="site-header"></div>
 
     <!-- Hero Banner Box -->
     <section class="portal-hero glass-card">
@@ -181,14 +136,13 @@
 
     </main>
 
-    <!-- Footer -->
-    <footer class="app-footer">
-      <p>Aprende Brincando! • Jogos Educativos para Crianças 🎓🎨</p>
-    </footer>
+    <!-- Footer (Injected dynamically via layout.js) -->
+    <div id="site-footer"></div>
 
   </div>
 
   <!-- Scripts -->
+  <script src="js/layout.js?v=25.0"></script>
   <script src="js/fireworks.js?v=25.0"></script>
   <script src="js/audio.js?v=25.0"></script>
   <script src="js/profiles.js?v=25.0"></script>
