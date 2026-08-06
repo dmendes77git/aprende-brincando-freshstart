@@ -1,6 +1,6 @@
 /**
- * layout.js - Dynamic Component Injection Engine
- * Injects shared header, navigation, profile widget, and footer into all pages.
+ * navbar.js - UI Navigation Bar Component & Layout Loader
+ * Manages top navigation bar, active tab highlighting, and profile topbar widget injection.
  */
 (function() {
   const DEFAULT_HEADER = `<header class="portal-top-bar glass-card">
@@ -62,7 +62,7 @@
         return await res.text();
       }
     } catch (e) {
-      console.warn(`[Layout] Could not fetch ${url}, using fallback.`);
+      console.warn(`[Navbar] Could not fetch ${url}, using fallback.`);
     }
     return fallback;
   }
@@ -87,14 +87,16 @@
     if (leadNavBtn) {
       leadNavBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        if (window.profiles && typeof window.profiles.renderLeaderboardModal === 'function') {
+        if (window.modal && typeof window.modal.openLeaderboard === 'function') {
+          window.modal.openLeaderboard();
+        } else if (window.profiles && typeof window.profiles.renderLeaderboardModal === 'function') {
           window.profiles.renderLeaderboardModal();
         }
       });
     }
   }
 
-  async function initLayout() {
+  async function initNavbarLayout() {
     const headerContainer = document.getElementById('site-header');
     const footerContainer = document.getElementById('site-footer');
 
@@ -127,18 +129,17 @@
     // Bind Leaderboard Modal Event
     bindLeaderboardButton();
 
-    // If window.profiles is already initialized, update topbar UI
+    // If window.profiles is initialized, update topbar UI
     if (window.profiles && typeof window.profiles.updateTopbarUI === 'function') {
       window.profiles.updateTopbarUI();
     }
 
-    // Dispatch custom event for layout loaded
     document.dispatchEvent(new CustomEvent('layoutLoaded'));
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initLayout);
+    document.addEventListener('DOMContentLoaded', initNavbarLayout);
   } else {
-    initLayout();
+    initNavbarLayout();
   }
 })();
