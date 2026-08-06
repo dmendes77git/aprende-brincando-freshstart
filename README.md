@@ -34,6 +34,30 @@ A aplicação utiliza uma arquitetura limpa de injeção dinâmica de componente
 
 ---
 
+## ⚡ Arquitetura Modular de JavaScript (`web/js/`)
+
+O código JavaScript foi reorganizado em 3 camadas limpas e modulares:
+
+### ⚙️ **`js/core/`** (Motores Principais & Dados)
+- `audio.js` – Gestor de efeitos sonoros e áudio síntese em `pt-PT`.
+- `fireworks.js` – Motor Canvas de celebrações e partículas de fogo de artifício.
+- `achievements.js` – Sistema de medalhas, bloqueio/desbloqueio e constantes.
+- `profiles.js` – Gestão de perfis de utilizadores (`window.profiles`), pontuações e recordes.
+
+### 🖼️ **`js/ui/`** (Componentes de Interface & Modais)
+- `navbar.js` – Injeção dinâmica do cabeçalho, rodapé e gestor do link ativo.
+- `modal.js` – Gestor de janelas modais (Quadro de Honra e Seleção de Perfil).
+- `notifications.js` – Notificações *Toast* e pop-ups de conquistas desbloqueadas.
+
+### 🎮 **`js/modules/`** (Módulos Pedagógicos & Quizzes)
+- `horas.js` – Motor completo do relógio analógico/digital e quiz de Horas.
+- `dias.js` – Lógica dos dias da semana, ordenação e dias úteis vs fim de semana.
+- `meses.js` – Calendário dos 12 meses, contagem de dias (30/31) e festividades.
+- `estacoes.js` – Lógica das 4 estações do ano, clima e quizzes visuais.
+- `exame.js` – Exame sequencial de 40 perguntas e relatório pedagógico final.
+
+---
+
 ## 🎨 Sistema Estilístico Modular (CSS)
 
 A folha de estilos foi desmistificada e dividida em 12 módulos focados em **`web/css/`**:
