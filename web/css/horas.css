@@ -1,0 +1,250 @@
+/* horas.css - Analog & Digital Clock & Hours Quiz */
+/* Clock Panel Elements */
+.clock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.period-badge {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.5s ease;
+}
+
+.badge-am {
+  background: var(--badge-am-bg);
+}
+
+.badge-pm {
+  background: var(--badge-pm-bg);
+}
+
+.btn-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-toggle:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+/* Canvas Wrapper */
+.clock-canvas-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+#clockCanvas {
+  max-width: 100%;
+  height: auto;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.4));
+  transition: transform 0.1s ease;
+}
+
+#clockCanvas:active {
+  cursor: grabbing;
+}
+
+.clock-instruction-overlay {
+  position: absolute;
+  bottom: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Digital Readout */
+.digital-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.digital-time-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.digital-label {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.digital-clock {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #60a5fa;
+  text-shadow: 0 0 12px rgba(96, 165, 250, 0.5);
+}
+
+body.theme-pm .digital-clock {
+  color: #fb923c;
+  text-shadow: 0 0 12px rgba(251, 146, 60, 0.5);
+}
+
+.btn-speak {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  border: none;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  transition: all 0.2s ease;
+}
+
+.btn-speak:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.5);
+}
+
+/* Right Panel Controls & Views */
+.controls-panel {
+  position: relative;
+}
+
+.panel-view {
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+}
+
+.panel-view.active {
+  display: flex;
+}
+
+/* Guide Box */
+.guide-box {
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid #e2e8f0;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+}
+
+.guide-box h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.guide-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #334155;
+}
+
+.guide-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.guide-list .dot {
+  font-size: 1.1rem;
+}
+
+.guide-list .dot.red { color: var(--color-hour); }
+.guide-list .dot.blue { color: var(--color-minute); }
+.guide-list .dot.yellow { color: var(--color-warning); }
+.guide-list .dot.orange { color: var(--accent-pm); }
+
+.hr-divider {
+  height: 1px;
+  background: #e2e8f0;
+  width: 100%;
+}
+
+/* Challenge Section */
+.challenge-box {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.challenge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.challenge-header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: #fb923c;
+}
+
+.diff-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.diff-badge.easy { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
+
+.challenge-text {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #f1f5f9;
+}
+
+.highlight-time {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.2);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
